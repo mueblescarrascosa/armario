@@ -45,6 +45,7 @@ details>div{padding:0 0 12px}
 </style>
 </head>
 <body>
+<script src="pin.js" data-app="armario" data-nombre="Mi armario" data-tapar="1"></script>
 
 <style>
 header.top{background:repeating-linear-gradient(135deg,rgb(255 255 255/.045) 0 1px,transparent 1px 4px),var(--den);color:var(--on);position:relative;padding-bottom:5px}
@@ -454,7 +455,7 @@ textarea.auto{min-height:46px;height:46px;resize:none;overflow:hidden;line-heigh
 </form>
 <div class="blk" id="h-wrap" hidden><h3>Historial de medidas</h3><p class="muted" style="margin-top:0">Cada vez que guardas medidas distintas queda una fila con la fecha (una por día). La IA lo usa para no fiarse a ciegas de tallas antiguas.</p><div class="scroll" id="h-list"></div></div>
 <div class="blk" id="cta"><h3>Tu cuenta</h3><p style="margin:0 0 4px">Usuario: <b id="cta-u"></b></p><p class="muted" id="cta-est" role="status" style="margin:0"></p><p class="warn" id="cta-aviso" hidden></p><p class="muted" id="cta-ios" hidden style="margin:4px 0 0">Para tenerla como app y que el iPhone no borre lo guardado: en Safari, Compartir y «Añadir a pantalla de inicio». Luego entra con tu usuario y tu contraseña.</p><p class="muted" id="cta-ia" style="margin:4px 0 0"></p>
-<div class="btns" style="margin-top:10px"><button class="pri" id="cta-entra" hidden>Volver a entrar</button><button class="pri" id="cta-inst" hidden>Instalar en el móvil</button><button id="cta-clave">Cambiar contraseña</button><button id="cta-cod">Nuevo código de recuperación</button><button id="cta-sal">Cerrar sesión</button><button id="cta-bor">Borrar mi cuenta</button></div>
+<div class="btns" style="margin-top:10px"><button class="pri" id="cta-entra" hidden>Volver a entrar</button><button class="pri" id="cta-inst" hidden>Instalar en el móvil</button><button id="cta-clave">Cambiar contraseña</button><button id="cta-pin">PIN</button><button id="cta-cod">Nuevo código de recuperación</button><button id="cta-sal">Cerrar sesión</button><button id="cta-bor">Borrar mi cuenta</button></div>
 <details style="margin-top:10px"><summary>Quién ve qué</summary><div class="muted"><p>Tu ropa, tus fotos y tus medidas están en este móvil. La copia de la nube se cifra aquí, antes de salir, con una llave que solo se abre con tu contraseña o tu código. Quien te ha pasado la app paga la IA: ve tu nombre de usuario, cuándo la usas, cuánto se gasta y cuánto ocupa la copia, pero no lo que preguntas ni lo que tienes. Como en cualquier web, quien la mantiene podría cambiarla.</p><p>Cuando usas la IA, lo que necesita para contestar (tus prendas, medidas o una foto) pasa por el servidor sin guardarse y llega a Anthropic, la empresa de Claude. Para el tiempo solo se manda el sitio y la fecha a Open-Meteo.</p></div></details></div>
 <div class="blk"><h3>Copia de seguridad</h3><p class="muted" style="margin-top:0">Además de la copia cifrada, puedes descargar tus datos (medidas, tallas, armario, deseos, planes y chat) en un archivo. Las fotos no van dentro. Ese archivo no va cifrado: guárdalo donde solo lo veas tú.</p>
 <p class="muted" id="bk-info" style="margin-top:0"></p>

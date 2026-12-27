@@ -185,7 +185,7 @@ const pideClave=(t,p,b,fn,mal)=>{pinta('<h2>'+t+'</h2>'+p+'<form id="pu-f" noval
 const llaveDe=async c=>{const{sal}=await llama('sal',{usuario:ses.usuario},{sin:true}),k=await deClave(c,sal),r=await llama('entra',{usuario:ses.usuario,pase:k.pase},{sin:true}).catch(e=>{throw e.code==='clave'?'Esa no es tu contraseña de ahora.':e});return{pase:k.pase,dk:await desenvuelve(k.kek,r.llave)}};
 const renueva=async(a,nueva,rec)=>{const{pase,dk}=await llaveDe(a),sal=hex(azar(16)),k=await deClave(nueva,sal),kr=rec&&await deCodigo(rec);await llama('cambia',{usuario:ses.usuario,pase,nSal:sal,nPase:k.pase,nLlave:await envuelve(k.kek,dk),...(rec?{nRecPase:kr.pase,nRecLlave:await envuelve(kr.kek,dk)}:{})},{sin:true});ses.pase=k.pase;ses.fuera=false;await pone('kv','ses',ses)};
 const hoyA=campo('pu-c0','Contraseña de ahora','data-c type="password" autocomplete="current-password" autofocus');
-const CTA={'cta-entra':()=>entrar(),
+const CTA={'cta-entra':()=>entrar(),'cta-pin':()=>window.PinApp?.cambiar(),
  'cta-clave':()=>pideClave('Cambiar la contraseña','','Cambiar',async()=>{const c=$('#pu-c').value;if(c.length<10)throw'La nueva tiene que tener diez letras o más.';await renueva($('#pu-c0').value,c);cierra();aviso('Contraseña cambiada')})(hoyA+campo('pu-c','Contraseña nueva','data-c type="password" autocomplete="new-password"','Diez letras o más.')+ojo),
  'cta-cod':()=>pideClave('Código de recuperación nuevo','<p>El anterior dejará de valer.</p>','Dame uno nuevo',async()=>{const c=$('#pu-c0').value,r=nuevoCod();await renueva(c,c,r);codigo(r,cierra)})(hoyA),
  'cta-sal':()=>{const f=[...M.values()].filter(x=>!x.s).length+[...F.values()].filter(x=>!x.s).length;pideClave('Cerrar sesión',f?'<p class="warn">Quedan '+f+' cosas sin copiar en la nube. Si sales ahora, se pierden. Espera con internet a que ponga «Copia cifrada al día».</p>':'<p>Se borra todo de este móvil. Tu armario sigue en la copia cifrada: vuelve a entrar con tu usuario y tu contraseña y lo recuperas.</p>',f?'Salir y perderlas':'Cerrar sesión',borraMovil,!!f)('')},
@@ -194,9 +194,12 @@ const aviso=t=>{const e=$('#toast');if(!e)return;e.textContent=t;e.hidden=false;
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;const b=$('#cta-inst');if(b)b.hidden=false});addEventListener('appinstalled',()=>{$('#cta-inst').hidden=true});
 document.addEventListener('click',e=>{const i=e.target.id;if(CTA[i])CTA[i]();else if(i==='cta-inst'&&inst){inst.prompt();inst=null;e.target.hidden=true}});
 
+/* ---------- PIN (pin.js): la contraseña de la cuenta lo desbloquea si se olvida ---------- */
+function pinListo(){window.PinApp?.config({haySesion:()=>!!ses,correo:()=>ses?.usuario||'',
+  verificar:async c=>{try{await llaveDe(c);return true}catch(e){if(typeof e==='string')return false;throw new Error(e?.code==='sin_red'?'Sin conexión. Para comprobar la contraseña hace falta internet.':'No se ha podido comprobar. Inténtalo otra vez.')}}})}
 /* ---------- arranque ---------- */
 (async()=>{try{await abreBD()}catch{pinta('<h2>Aquí no se puede guardar</h2><p>Este navegador no deja guardar datos, seguramente por estar en modo incógnito. Abre el enlace en Chrome normal.</p>');return}
-  const s=await lee('kv','ses');if(!s){hola();return}ses=s;delete ses.no;(await todo('docs')).forEach(([k,v])=>M.set(k,v));(await todo('fotos')).forEach(([k,f])=>{const b=aBlobF(f);if(b)F.set(k,{u:URL.createObjectURL(b),s:f.s,n:b.size})});
+  const s=await lee('kv','ses');pinListo();if(!s){hola();return}ses=s;delete ses.no;(await todo('docs')).forEach(([k,v])=>M.set(k,v));(await todo('fotos')).forEach(([k,f])=>{const b=aBlobF(f);if(b)F.set(k,{u:URL.createObjectURL(b),s:f.s,n:b.size})});
   listo();prog(600);miraGasto();todo('ia').then(L=>L.forEach(([k,v])=>{if(v.h<Date.now())saca('ia',k)})).catch(()=>{})})();
 const CAPS={db,assets,downloads,sample,user:{id:async()=>'yo',isOwner:async()=>true,canEdit:async()=>true}};
 window.claude={use:n=>dentro.then(()=>CAPS[n]||null),foto,tiempo,pintaCta,TI};
