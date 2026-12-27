@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi armario</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f3c2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="apple-touch-icon" href="icono-180.png">
+<script>
+// Desde el icono del móvil va directo a la app. Abierta en el navegador, enseña cómo poner el icono.
+const APP='https://claude.ai/artifact/DvYoRHAdrAevEtJNtSHqby';
+if(new URLSearchParams(location.search).has('abrir')||matchMedia('(display-mode: standalone)').matches)location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#1a1d18;color:#ede8db;font:18px/1.5 system-ui,sans-serif;padding:24px;text-align:center}
+main{max-width:360px}img{width:150px;height:150px;border-radius:50%}h1{font-size:32px;margin:18px 0 6px}p{margin:0 0 20px;color:#c4c5b4}
+button,a{display:block;width:100%;min-height:52px;padding:12px;border-radius:14px;font:600 18px/1.5 system-ui,sans-serif;margin-top:12px;text-decoration:none}
+button{border:0;background:#cfa066;color:#1f1a10}a{border:1px solid #4c5446;color:#ede8db}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="icono-512.png" alt="">
+<h1>Mi armario</h1>
+<p id="t">Abre el menú de Chrome (los tres puntos) y pulsa «Añadir a pantalla de inicio».</p>
+<button id="b" hidden>Poner el icono en el móvil</button>
+<a href="https://claude.ai/artifact/DvYoRHAdrAevEtJNtSHqby">Abrir la app</a>
+</main>
+<script>
+let ev=null;const b=document.getElementById('b'),t=document.getElementById('t');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false;t.textContent='Pulsa el botón y acepta.'});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+addEventListener('appinstalled',()=>{b.hidden=true;t.textContent='Listo: ya lo tienes en la pantalla de inicio. Borra el icono antiguo.'});
+</script>
+</body>
+</html>
