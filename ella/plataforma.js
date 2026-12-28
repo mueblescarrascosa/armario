@@ -5,7 +5,7 @@
    - IA a través de la función «armario-ella», que guarda la clave y lleva la cuenta del gasto;
    - tiempo real de Open-Meteo, sin IA. */
 (()=>{'use strict';
-const API='https://kseyndjbmkaflpoqitsj.supabase.co/functions/v1/armario-ella/',BD='armario-ella',PRE='armario-ella.';
+const API='https://ezbzllaowdcouwtretdg.supabase.co/functions/v1/armario-ella/',BD='armario-ella',PRE='armario-ella.';
 const T=new TextEncoder(),D=new TextDecoder(),W=crypto.subtle,$=(s,e=document)=>e.querySelector(s);
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),azar=n=>crypto.getRandomValues(new Uint8Array(n));
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),deHex=t=>new Uint8Array((t.match(/../g)||[]).map(x=>parseInt(x,16)));
