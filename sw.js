@@ -1,5 +1,5 @@
 /* Deja la app lista para abrirse sin conexión. Solo guarda los archivos de la app, nunca datos ni fotos. */
-const V='armario-yo-3',A=['./','plataforma.js','pin.js','manifest.webmanifest','fuentes/inter.woff2','fuentes/archivo.woff2','icono.svg','icono-192.png','icono-512.png'];
+const V='armario-yo-4',A=['./','plataforma.js','pin.js','manifest.webmanifest','fuentes/inter.woff2','fuentes/archivo.woff2','icono.svg','icono-192.png','icono-512.png'];
 /* la carpeta ella/ es otra app, con su propio sw.js: aquí ni se toca */
 const OTRA=new URL('ella/',self.registration.scope).pathname;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
