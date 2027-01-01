@@ -82,7 +82,7 @@ async function sinc(){if(!ses||ses.fuera||!bd)return;if(corre){otra=true;return}
     const N=fotosDe().filter(id=>!F.has(id)&&!(ses.no||=new Set()).has(id));trae={n:0,t:N.length};let hechas=0;
     const uno=async()=>{for(;;){const id=N.shift();if(!id)return;try{const r=await llama('trae',{id},{crudo:true}),a=(await abreB(ses.enc,new Uint8Array(await r.arrayBuffer()),'foto:'+id)).slice().buffer,b=new Blob([a],{type:'image/jpeg'});await pone('fotos',id,{a,t:'image/jpeg',s:1});F.set(id,{u:URL.createObjectURL(b),s:1,n:b.size})}catch(e){if(['sin_red','sesion','cancelled'].includes(e.code))throw e;ses.no.add(id)}trae.n++;if(++hechas%8===0)refresca();pintaCta()}};
     if(N.length){await Promise.all([uno(),uno(),uno()]);refresca()}
-    copia={est:'ok',f:Date.now()};
+    copia={est:'ok',f:Date.now()};ls.set('copiado',String(copia.f));
   }catch(e){copia.est=e.code==='sin_red'?'sin':e.code==='sesion'?'fuera':'mal'}
   corre=false;trae={n:0,t:0};pintaCta();if(otra){otra=false;prog(500)}else if(copia.est==='mal'||copia.est==='sin')prog(60000)}
 const refresca=()=>oyen.forEach(o=>{if(o.t==='c'&&/\/prendas$/.test(o.p))o.f(fC(o.p))});
@@ -186,7 +186,8 @@ function pasa(){enAlta=false;cierra();listo();prog(100);miraGasto()}
 
 /* ---------- tu cuenta, en Medidas ---------- */
 const hace=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'ahora mismo':m<60?'hace '+m+' min':'hoy a las '+new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
-function pintaCta(){const e=$('#cta-est');if(!e||!ses)return;const fp=[...F.values()].filter(f=>!f.s).length,dp=[...M.values()].filter(x=>!x.s).length,fa=fp+dp;
+const estadoC=()=>ses?{est:copia.est,fuera:!!ses.fuera,ok:+ls.get('copiado')||0,faltan:[...F.values()].filter(f=>!f.s).length+[...M.values()].filter(x=>!x.s).length}:null;
+function pintaCta(){const e=$('#cta-est');if(!e||!ses)return;dispatchEvent(new Event('armario:copia'));const fp=[...F.values()].filter(f=>!f.s).length,dp=[...M.values()].filter(x=>!x.s).length,fa=fp+dp;
   $('#cta-u').textContent=ses.usuario;$('#cta-ios').hidden=!(iOS&&!puesta);const av=$('#cta-aviso');av.hidden=!ls.get('cod');av.textContent=av.hidden?'':'No consta que hayas guardado el código de recuperación. Pide uno nuevo abajo y guárdalo: sin él, si olvidas la contraseña se pierde el armario.';const m=ses.fuera?'Hay que volver a entrar para seguir haciendo la copia.':trae.t?'Trayendo tus fotos: '+trae.n+' de '+trae.t+'…':copia.est==='va'&&fa?'Copiando'+(fp?': '+(fp>1?'quedan '+fp+' fotos':'queda 1 foto'):'')+'…':copia.est==='sin'?'Sin conexión. Está todo en el móvil y se copiará solo.':copia.est==='mal'?'La copia ha fallado; lo vuelvo a intentar solo.':fa?'Guardado en el móvil. Copiando en un momento…':copia.f?'Todo guardado. Copia cifrada al día ('+hace(copia.f)+').':'Todo guardado en este móvil.';if(e.textContent!==m)e.textContent=m;$('#cta-entra').hidden=!ses.fuera;
   const g=$('#cta-ia');g.textContent=gasto?'IA de este mes: '+(gasto.usd>=gasto.tope?'se ha acabado; vuelve el día 1.':Math.max(gasto.usd>0?1:0,Math.min(99,Math.round(gasto.usd/gasto.tope*100)))+' % usado.'):''}
 const baja=async(n,d)=>{const a=document.createElement('a'),b=d instanceof Blob?d:new Blob([d],{type:/json$/.test(n)?'application/json':'text/plain;charset=utf-8'});
@@ -217,6 +218,6 @@ function pinListo(){window.PinApp?.config({haySesion:()=>!!ses&&!enAlta,correo:(
   const s=await lee('kv','ses');pinListo();if(!s){hola();return}ses=s;delete ses.no;(await todo('docs')).forEach(([k,v])=>M.set(k,v));(await todo('fotos')).forEach(([k,f])=>{const b=aBlobF(f);if(b)F.set(k,{u:URL.createObjectURL(b),s:f.s,n:b.size})});
   listo();prog(600);miraGasto();todo('ia').then(L=>L.forEach(([k,v])=>{if(v.h<Date.now())saca('ia',k)})).catch(()=>{})})();
 const CAPS={db,assets,downloads,sample,user:{id:async()=>'yo',isOwner:async()=>true,canEdit:async()=>true}};
-window.claude={use:n=>dentro.then(()=>CAPS[n]||null),foto,tiempo,pintaCta,traeCopia,fotosTodas,TI};
+window.claude={copia:estadoC,use:n=>dentro.then(()=>CAPS[n]||null),foto,tiempo,pintaCta,traeCopia,fotosTodas,TI};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
